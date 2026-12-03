@@ -32,7 +32,12 @@ tableaux `[1, 2]`. `ligne_suivante;` saute une ligne.
 
 - **5 000 000 d'instructions max** : une boucle infinie (`boucle fboucle`)
   s'arrête avec `E301 — boucle infinie ?` au lieu de figer l'onglet ;
-- **profondeur d'appels max 1 000** (récursion) ;
+- **récursion et imbrication bornées** : au plus 1 000 appels en cours, et
+  1 000 instructions / expressions imbriquées (appels compris). Une
+  récursion sans cas d'arrêt s'arrête avec `E301 — récursion trop profonde`
+  au lieu de faire planter le module ; une récursion simple d'environ
+  330 niveaux reste possible. Cette borne vient de la pile du moteur
+  JavaScript du navigateur (mesures dans la PR #37) ;
 - erreurs claires : variable inconnue, constante modifiée, indice hors
   bornes, division par zéro, `out` jamais rempli, `renvoie` hors fonction…
 

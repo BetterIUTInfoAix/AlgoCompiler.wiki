@@ -18,12 +18,21 @@ Cette page liste ce que **le compilateur accepte**, avec ses choix et
 | `choix_sur … entre cas … autre … fchoix` | ✅ |
 | `boucle`, `repeter … jusqua`, `jusqua … faire`, `tant_que`, `pour` (+ `descendant`), `sortie`, `continue` | ✅ |
 | `fonction / procedure` (`in out in_out`), `renvoie`, `algorithme debut fin` | ✅ |
-| Intégrées `taille modulo rand` | ✅ |
+| Intégrées `taille modulo rand redimensionner allonger` | ✅ |
+| Caractères `rang succ pred toupper tolower isdigit isalpha isalnum isspace ispunct isupper islower` | ✅ |
 | Mots-clés insensibles à la casse, commentaires `//` | ✅ |
 | Vérification des types / portées | ❌ (roadmap) |
-| `redimensionner allonger rang succ isdigit …` | ⚠️ acceptés comme appels, transmis tels quels en Python |
 
 ## Choix du compilateur
+
+- **Fonctions sur les caractères** (un argument `caractere`) : `rang` donne
+  le code Unicode ; `succ` / `pred` le caractère voisin dans l'ordre Unicode
+  (qui suit celui du cours : chiffres < majuscules < minuscules <
+  accentués) ; `toupper` / `tolower` ne changent le caractère que si le
+  résultat tient en un caractère (`toupper('ß')` rend `ß`) ; `isdigit`,
+  `isspace`, `ispunct` ont le sens ASCII du C (`isdigit('²')` est faux) ;
+  `isalpha`, `isupper`, `islower` acceptent les lettres accentuées ;
+  `isalnum` = lettre ou chiffre. Le Python généré affiche la même chose.
 
 - **Forme courte du `si`** : `si` et son unique instruction sur la même
   ligne → pas de `fsi` (`boucle` + `si (k vaut 2) sortie;` + suite sur les
